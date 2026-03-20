@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 18px;
+    /* Increase base font size */
+  }
+
+  body {
+    @apply bg-slate-900 text-slate-50 antialiased leading-relaxed overflow-x-hidden;
+  }
+
+  .gooey-glow {
+    filter: blur(80px);
+    opacity: 0.4;
+    mix-blend-mode: soft-light;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+}
+
+@layer utilities {
+  .text-reveal-mask {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  }
+}
