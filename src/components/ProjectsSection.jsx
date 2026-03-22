@@ -8,7 +8,7 @@ const projects = [
     title: 'AI-Driven Continuous Behavioral Authentication',
     description:
       'Behavioral biometrics system for continuous identity verification using live interaction telemetry. Real-time cursor and keyboard dynamics analyze user patterns.',
-    image: 'https://images.unsplash.com/photo-1555097462-c2dfc014620d?w=800&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=900&h=500&fit=crop&q=80',
     highlights: [
       'Real-time cursor/keyboard data modeling',
       'Random Forest classifier with 92-97% accuracy',
@@ -24,7 +24,7 @@ const projects = [
     title: 'AI-Driven Construction Cost Estimation',
     description:
       'Predictive estimation platform delivering explainable cost forecasts using machine learning across multiple project tiers with XAI integration.',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1450195795906-13d63d9d345f?w=900&h=500&fit=crop&q=80',
     highlights: [
       'Tier-based pricing (Basic/Classic/Premium/Luxury)',
       'XAI layer for transparent cost justification',
@@ -40,7 +40,7 @@ const projects = [
     title: 'Air & Water Quality Monitoring Dashboard',
     description:
       'Real-time environmental monitoring platform with live sensor integration, anomaly detection, and alert systems for air and water quality metrics.',
-    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1535905557558-afc4877a26fc?w=900&h=500&fit=crop&q=80',
     highlights: [
       'Integrated AQI, PM2.5, pH, and turbidity tracking',
       'Real-time alert pipeline for threshold breaches',
@@ -53,16 +53,16 @@ const projects = [
   {
     number: '04',
     date: 'Jun 2025',
-    title: 'Enterprise RFQ Management System',
+    title: 'British Action RFQ Management System',
     description:
-      'Comprehensive Request for Quotation platform enabling seamless vendor management, automated quotation workflows, and procurement visibility.',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=400&fit=crop',
+      'Enterprise-grade Request for Quotation platform enabling seamless vendor management, automated procurement workflows, and complete transaction visibility.',
+    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&h=500&fit=crop&q=80',
     highlights: [
       'End-to-end vendor quote lifecycle management',
       'Structured procurement workflow automation',
-      'Executive-ready dashboard and reporting',
+      'Executive dashboard with real-time reporting',
     ],
-    tags: ['React', 'RFQ', 'Procurement', 'Dashboard'],
+    tags: ['React', 'RFQ Management', 'Procurement', 'Dashboard'],
     accuracy: 'Enterprise Ready',
     githubUrl: 'https://github.com/abhishek14311431/BRISTISH-ACTION-RFQ-SYSTEM',
   },
@@ -72,7 +72,7 @@ const projects = [
     title: 'Full-Stack Ecommerce Platform',
     description:
       'Modern ecommerce marketplace with intuitive product discovery, dynamic catalog management, and optimized checkout flows for enterprise-level scale.',
-    image: 'https://images.unsplash.com/photo-1555636222-cff2045dd1f7?w=800&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=900&h=500&fit=crop&q=80',
     highlights: [
       'Responsive storefront with advanced search',
       'Multi-tier product categorization and filtering',
