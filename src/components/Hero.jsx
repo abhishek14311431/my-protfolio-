@@ -1,201 +1,214 @@
-import React from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ChevronRight, Code, Database, Brain, Download } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { motion } from 'framer-motion'
 
-const Hero = () => {
-    const { scrollY } = useScroll();
-    const y1 = useTransform(scrollY, [0, 500], [0, 200]);
-    const y2 = useTransform(scrollY, [0, 500], [0, -100]);
+const cursorHeatmap = [
+  [0.12, 0.18, 0.22, 0.28, 0.42, 0.48, 0.36, 0.26, 0.2, 0.16, 0.12, 0.08],
+  [0.14, 0.2, 0.26, 0.38, 0.62, 0.74, 0.58, 0.34, 0.24, 0.18, 0.12, 0.1],
+  [0.16, 0.22, 0.3, 0.54, 0.8, 0.92, 0.76, 0.42, 0.28, 0.2, 0.16, 0.11],
+  [0.14, 0.24, 0.44, 0.68, 0.88, 0.95, 0.84, 0.6, 0.34, 0.22, 0.16, 0.12],
+  [0.1, 0.18, 0.34, 0.56, 0.78, 0.9, 0.82, 0.58, 0.32, 0.2, 0.14, 0.1],
+  [0.08, 0.14, 0.22, 0.36, 0.54, 0.68, 0.6, 0.42, 0.25, 0.16, 0.12, 0.08],
+  [0.06, 0.1, 0.16, 0.22, 0.32, 0.38, 0.34, 0.26, 0.18, 0.12, 0.08, 0.06],
+  [0.04, 0.08, 0.1, 0.14, 0.2, 0.26, 0.24, 0.18, 0.12, 0.08, 0.06, 0.04],
+]
 
-    const nameText = "Abhishek S";
-    const titleText = "Hi, I am";
+const keystrokeDynamics = [18, 26, 24, 31, 42, 58, 54, 49, 62, 78, 66, 52, 46, 58, 72, 64, 50, 38]
 
-    return (
-        <section className="min-h-screen flex items-center relative overflow-hidden px-6 pt-20">
-            {/* Background Elements */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-3xl animate-pulse" />
-                <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-3xl animate-pulse delay-1000" />
+const neuralNodes = [
+  { id: 'n1', x: 8, y: 18, size: 7 },
+  { id: 'n2', x: 32, y: 32, size: 9 },
+  { id: 'n3', x: 26, y: 70, size: 8 },
+  { id: 'n4', x: 52, y: 22, size: 10 },
+  { id: 'n5', x: 58, y: 58, size: 8 },
+  { id: 'n6', x: 76, y: 38, size: 7 },
+  { id: 'n7', x: 84, y: 72, size: 10 },
+  { id: 'n8', x: 46, y: 84, size: 7 },
+]
+
+const neuralLinks = [
+  ['n1', 'n2'],
+  ['n1', 'n3'],
+  ['n2', 'n4'],
+  ['n2', 'n5'],
+  ['n3', 'n5'],
+  ['n3', 'n8'],
+  ['n4', 'n6'],
+  ['n4', 'n5'],
+  ['n5', 'n7'],
+  ['n6', 'n7'],
+  ['n5', 'n8'],
+]
+
+const containerVariants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.16,
+      delayChildren: 0.2,
+    },
+  },
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 24 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.65, ease: 'easeOut' },
+  },
+}
+
+export default function Hero() {
+  const confidence = 94
+  const confidenceAngle = Math.round((confidence / 100) * 360)
+  const polylinePoints = keystrokeDynamics
+    .map((value, index) => {
+      const x = (index / (keystrokeDynamics.length - 1)) * 520
+      const y = 160 - value * 1.7
+      return `${x},${y}`
+    })
+    .join(' ')
+
+  const nodeMap = Object.fromEntries(neuralNodes.map((node) => [node.id, node]))
+
+  return (
+    <section
+      id="hero"
+      className="dashboard-hero relative min-h-screen scroll-mt-28 overflow-hidden"
+    >
+      <div className="dashboard-atmosphere" aria-hidden="true" />
+
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="show"
+        className="relative z-10 flex min-h-screen flex-col justify-center pb-10 pt-28"
+      >
+        <motion.p
+          variants={itemVariants}
+          className="font-mono text-xs uppercase tracking-[0.12em] text-accent/90 sm:text-sm"
+        >
+          // zero-trust security interface - behavioral biometric stream
+        </motion.p>
+
+        <motion.h1 variants={itemVariants} className="mt-5 max-w-4xl font-serif text-4xl leading-tight text-text sm:text-5xl lg:text-6xl">
+          Behavioral Biometric Authentication
+        </motion.h1>
+
+        <motion.p variants={itemVariants} className="mt-4 max-w-3xl text-sm text-muted sm:text-base">
+          Real-time cognitive profile fusion across cursor trajectory, dwell-flight latency, and adaptive trust signals.
+          <span className="hero-cursor" aria-hidden="true">
+            _
+          </span>
+        </motion.p>
+
+        <motion.div variants={itemVariants} className="mt-9 grid gap-5 lg:grid-cols-12">
+          <div className="dashboard-panel dashboard-scanlines rounded-2xl border border-accent/30 bg-card/70 p-5 lg:col-span-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">Live Session Telemetry</p>
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">session id: zx-7741-kr</p>
             </div>
 
-            <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div className="mt-4 grid gap-4 md:grid-cols-[1.2fr_1fr]">
+              <div className="rounded-xl border border-accent/20 bg-bg/70 p-4">
+                <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-accent/85">Cursor Movement Heatmap</p>
+                <div className="mt-3 grid grid-cols-12 gap-1.5">
+                  {cursorHeatmap.flatMap((row, rowIndex) =>
+                    row.map((value, columnIndex) => (
+                      <span
+                        key={`${rowIndex}-${columnIndex}`}
+                        className="dashboard-heat-cell"
+                        style={{ '--intensity': value }}
+                        aria-hidden="true"
+                      />
+                    )),
+                  )}
+                </div>
+              </div>
 
-                {/* Text Content */}
-                <motion.div
-                    style={{ y: y2 }}
-                    initial={{ opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ type: "spring", stiffness: 100, damping: 20, duration: 1 }}
+              <div className="rounded-xl border border-accent/20 bg-bg/70 p-4">
+                <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-accent/85">Zero-Trust Checks</p>
+                <div className="mt-3 space-y-2.5 text-xs text-muted">
+                  <p className="flex items-center justify-between rounded border border-accent/20 px-3 py-2">
+                    <span>Geo-velocity anomaly</span>
+                    <span className="font-mono text-accent">clear</span>
+                  </p>
+                  <p className="flex items-center justify-between rounded border border-accent/20 px-3 py-2">
+                    <span>Behavioral drift engine</span>
+                    <span className="font-mono text-accent">stable</span>
+                  </p>
+                  <p className="flex items-center justify-between rounded border border-accent/20 px-3 py-2">
+                    <span>Device trust fingerprint</span>
+                    <span className="font-mono text-accent">verified</span>
+                  </p>
+                  <p className="flex items-center justify-between rounded border border-red-500/30 px-3 py-2 text-red-300/90">
+                    <span>Privileged action lock</span>
+                    <span className="font-mono">armed</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 rounded-xl border border-accent/20 bg-bg/70 p-4">
+              <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-accent/85">Keystroke Dynamics Graph</p>
+              <div className="dashboard-chart mt-3">
+                <svg viewBox="0 0 520 180" role="img" aria-label="Keystroke dynamics latency profile">
+                  <polyline points={polylinePoints} className="dashboard-chart-glow" />
+                  <polyline points={polylinePoints} className="dashboard-chart-line" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-5 lg:col-span-4">
+            <div className="dashboard-panel rounded-2xl border border-accent/35 bg-card/70 p-5">
+              <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-accent">Real-Time Confidence Score</p>
+              <div className="mt-5 flex justify-center">
+                <div
+                  className="dashboard-meter"
+                  style={{ '--confidence-angle': `${confidenceAngle}deg` }}
+                  role="img"
+                  aria-label={`Confidence score ${confidence}%`}
                 >
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2, duration: 0.5 }}
-                        className="inline-block px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700/50 mb-6 backdrop-blur-sm shadow-xl"
-                    >
-                        <span className="text-cyan-400 font-medium tracking-wide text-sm">Welcome to my portfolio</span>
-                    </motion.div>
+                  <div className="dashboard-meter-inner">
+                    <span className="font-mono text-4xl font-bold text-accent">{confidence}%</span>
+                    <span className="mt-1 font-mono text-[0.64rem] uppercase tracking-[0.15em] text-muted">trusted</span>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-                    <h1 className="text-6xl md:text-8xl font-bold text-white mb-6 tracking-tight leading-tight">
-                        <div className="flex flex-wrap gap-x-4">
-                            {titleText.split(" ").map((word, i) => (
-                                <span key={i} className="inline-block overflow-hidden pb-2">
-                                    <motion.span
-                                        initial={{ y: "100%" }}
-                                        whileInView={{ y: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{
-                                            duration: 0.8,
-                                            delay: i * 0.1,
-                                            ease: [0.6, 0.01, -0.05, 0.95]
-                                        }}
-                                        className="inline-block"
-                                    >
-                                        {word}
-                                    </motion.span>
-                                </span>
-                            ))}
-                        </div>
-                        <div className="flex flex-wrap gap-x-4">
-                            {nameText.split(" ").map((word, i) => (
-                                <span key={i} className="inline-block overflow-hidden pb-2">
-                                    <motion.span
-                                        initial={{ y: "100%" }}
-                                        whileInView={{ y: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{
-                                            duration: 0.8,
-                                            delay: 0.4 + (i * 0.15),
-                                            ease: [0.6, 0.01, -0.05, 0.95]
-                                        }}
-                                        className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500"
-                                    >
-                                        {word}
-                                    </motion.span>
-                                </span>
-                            ))}
-                        </div>
-                    </h1>
-
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.8, duration: 0.8 }}
-                        className="text-2xl md:text-3xl text-slate-300 mb-10 font-light leading-relaxed"
-                    >
-                        Computer Science Engineer <br />
-                        <span className="text-cyan-400 font-normal">(Artificial Intelligence and Machine Learning)</span>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 1, duration: 0.6 }}
-                        className="flex flex-wrap gap-4 mb-12"
-                    >
-                        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                            <NavLink
-                                to="/projects"
-                                className="group flex items-center gap-2 bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-bold py-4 px-8 rounded-full transition-all duration-300 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 text-lg"
-                            >
-                                View My Work
-                                <ChevronRight className="group-hover:translate-x-1 transition-transform" />
-                            </NavLink>
-                        </motion.div>
-
-                        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                            <a
-                                href="/resume.pdf"
-                                download
-                                className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold py-4 px-8 rounded-full transition-all duration-300 border border-slate-700 hover:border-slate-600 text-lg shadow-xl"
-                            >
-                                <Download size={20} />
-                                Resume
-                            </a>
-                        </motion.div>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 1.2, duration: 1 }}
-                        className="flex gap-6 pt-8 border-t border-slate-800/50"
-                    >
-                        {[
-                            { icon: Code, label: "Problem Solver", color: "text-cyan-400" },
-                            { icon: Brain, label: "ML Enthusiast", color: "text-blue-400" },
-                            { icon: Database, label: "Data Driven", color: "text-cyan-400" }
-                        ].map((item, i) => (
-                            <motion.div
-                                key={i}
-                                whileHover={{ y: -5, scale: 1.1 }}
-                                className="flex items-center gap-3 text-slate-400 group cursor-default"
-                            >
-                                <item.icon className={`${item.color} group-hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.5)] transition-all`} />
-                                <span className="font-medium group-hover:text-white transition-colors">{item.label}</span>
-                            </motion.div>
-                        ))}
-                    </motion.div>
-                </motion.div>
-
-                {/* Hero Image / Visualization */}
-                <motion.div
-                    style={{ y: y1 }}
-                    initial={{ opacity: 0, x: 100, scale: 0.8 }}
-                    whileInView={{ opacity: 1, x: 0, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ type: "spring", stiffness: 80, damping: 15, duration: 1.2, delay: 0.2 }}
-                    className="relative hidden md:block"
-                >
-                    <motion.div
-                        animate={{
-                            rotate: [0, 5, 0],
-                        }}
-                        transition={{
-                            duration: 20,
-                            repeat: Infinity,
-                            ease: "linear"
-                        }}
-                        className="absolute inset-0 bg-gradient-to-tr from-cyan-500/30 to-blue-600/30 rounded-[3rem] blur-3xl opacity-50 animate-pulse"
+            <div className="dashboard-panel rounded-2xl border border-accent/30 bg-card/70 p-5">
+              <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-accent">Neural Correlation Mesh</p>
+              <div className="dashboard-network mt-3">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  {neuralLinks.map(([from, to]) => (
+                    <line
+                      key={`${from}-${to}`}
+                      x1={nodeMap[from].x}
+                      y1={nodeMap[from].y}
+                      x2={nodeMap[to].x}
+                      y2={nodeMap[to].y}
+                      className="network-link"
                     />
-                    <motion.div
-                        animate={{
-                            y: [0, -20, 0],
-                        }}
-                        transition={{
-                            duration: 6,
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                        }}
-                        className="relative w-full aspect-square max-w-lg mx-auto"
-                    >
-                        <div className="absolute inset-0 bg-slate-800 rounded-[2rem] border border-slate-700/50 flex items-center justify-center overflow-hidden group shadow-2xl">
-                            <motion.img
-                                whileHover={{ scale: 1.15, rotate: 2 }}
-                                transition={{ duration: 0.8, ease: "circOut" }}
-                                src="/my-portfolio/profile.jpg"
-                                alt="Abhishek S"
-                                className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700"
-                            />
-                            {/* Overlay sliding gradient on hover */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-cyan-500/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                        </div>
-
-                        {/* Decorative Elements */}
-                        <div className="absolute -top-6 -right-6 w-24 h-24 bg-cyan-500/20 rounded-full blur-2xl animate-bounce" />
-                        <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-blue-600/20 rounded-full blur-3xl animate-pulse" />
-                    </motion.div>
-                </motion.div>
-
+                  ))}
+                  {neuralNodes.map((node) => (
+                    <circle key={node.id} cx={node.x} cy={node.y} r={node.size / 5} className="network-node" />
+                  ))}
+                </svg>
+              </div>
             </div>
-        </section>
-    );
-};
+          </div>
+        </motion.div>
 
-export default Hero;
+        <motion.a
+          variants={itemVariants}
+          href="#about"
+          className="absolute bottom-10 right-2 flex flex-col items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.13em] text-muted transition-colors hover:text-accent sm:right-4"
+        >
+          <span className="h-14 w-px bg-accent" />
+          <span style={{ writingMode: 'vertical-rl' }}>Scroll</span>
+        </motion.a>
+      </motion.div>
+    </section>
+  )
+}
