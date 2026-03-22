@@ -10,7 +10,7 @@ export default function ProjectCard({
   githubUrl,
 }) {
   return (
-    <article className="project-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-card transition hover:border-white/20">
+    <article className="project-card group relative flex h-full min-h-[700px] flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-card transition hover:border-white/20">
       {/* Project Image - Fixed Height */}
       <div className="relative h-[220px] w-full flex-shrink-0 overflow-hidden bg-slate-950">
         <img
@@ -18,7 +18,7 @@ export default function ProjectCard({
           alt={title}
           className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
           onError={(e) => {
-            e.target.style.display = 'none'
+            e.currentTarget.src = '/project-images/behavioral-auth.jpg'
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />

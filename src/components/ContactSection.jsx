@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/abhishek14311431' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/abhishek18' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/abhishek-s-yadav1825/' },
   { label: 'Phone', href: 'tel:+918867142526', displayText: '+91-8867142526' },
 ]
 

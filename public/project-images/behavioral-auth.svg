@@ -1,0 +1,17 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1200" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1A3A"/>
+      <stop offset="1" stop-color="#133B5C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#g1)"/>
+  <circle cx="220" cy="170" r="85" stroke="#6EE7FF" stroke-opacity="0.65" stroke-width="3"/>
+  <circle cx="220" cy="170" r="48" stroke="#6EE7FF" stroke-opacity="0.9" stroke-width="3"/>
+  <path d="M420 210H1010" stroke="#7DD3FC" stroke-opacity="0.7" stroke-width="4"/>
+  <path d="M420 290H970" stroke="#7DD3FC" stroke-opacity="0.4" stroke-width="4"/>
+  <path d="M420 370H900" stroke="#7DD3FC" stroke-opacity="0.3" stroke-width="4"/>
+  <rect x="120" y="390" width="960" height="180" rx="16" fill="#041128" fill-opacity="0.55" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <text x="160" y="455" fill="#BAE6FD" font-family="Arial, sans-serif" font-size="34" font-weight="700">AI Behavioral Authentication</text>
+  <text x="160" y="505" fill="#E0F2FE" font-family="Arial, sans-serif" font-size="22">Continuous identity verification using interaction telemetry</text>
+</svg>

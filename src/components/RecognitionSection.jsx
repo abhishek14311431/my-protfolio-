@@ -2,25 +2,56 @@ import { motion } from 'framer-motion'
 
 const certifications = [
   {
-    icon: '🏆',
+    logo: '/cert-logos/oracle.svg',
     name: 'AI Foundations Associate',
     issuer: 'Oracle',
-    date: 'Oct 2025',
+    date: 'Dec 2025',
     type: 'AI',
+    credentialId: '54780D3E5B8F39A9CF7A66503A84CA5A09227260D237F4C8165E385C10CE68B8',
+    verifyUrl:
+      'https://catalog-education.oracle.com/ords/certview/sharebadge?id=54780D3E5B8F39A9CF7A66503A84CA5A09227260D237F4C8165E385C10CE68B8',
   },
   {
-    icon: '🐍',
-    name: 'Python with DSA',
-    issuer: 'CSE Patashala',
-    date: 'Jul 2025',
+    logo: '/cert-logos/house-of-edtech.svg',
+    name: '30 Days of Python using AI',
+    issuer: 'House Of Edtech',
+    date: 'Dec 2025',
+    type: 'AI + Python',
+    credentialId: '9468599c-c4e6-4558-a53b-371ca8cc9cc7',
+  },
+  {
+    logo: '/cert-logos/hackerrank.svg',
+    name: 'Python Certificate',
+    issuer: 'HackerRank',
+    date: 'Mar 17, 2026',
     type: 'Programming',
+    credentialId: 'D830b6c54599',
   },
   {
-    icon: '📜',
+    logo: '/cert-logos/hackerrank.svg',
+    name: 'Software Engineer Intern',
+    issuer: 'HackerRank',
+    date: 'Mar 2026',
+    type: 'Internship',
+    credentialId: 'D830b6c54599',
+  },
+  {
+    logo: '/cert-logos/coursera.svg',
     name: 'Python Crash Course',
     issuer: 'Coursera',
     date: 'Feb 2023',
     type: 'Course',
+    credentialId: 'KE7ZC52K297Y',
+    verifyUrl:
+      'https://www.coursera.org/account/accomplishments/verify/KE7ZC52K297Y?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course',
+  },
+  {
+    logo: '/cert-logos/house-of-edtech.svg',
+    name: 'Python with DSA',
+    issuer: 'CSE Patashala',
+    date: 'Jul 2025',
+    type: 'Programming',
+    credentialId: 'Available on request',
   },
 ]
 
@@ -82,18 +113,20 @@ export default function RecognitionSection() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
-          className="rfq-table-scroll mt-7 flex gap-4 overflow-x-auto pb-2"
+          className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
         >
           {certifications.map((cert) => (
             <motion.article
               key={cert.name}
               variants={fadeUp}
-              className="recognition-card min-w-[260px] rounded-2xl border border-white/10 bg-card p-5 sm:min-w-[290px]"
+              className="recognition-card flex h-full flex-col rounded-2xl border border-white/10 bg-card p-5"
             >
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-xl" aria-hidden="true">
-                  {cert.icon}
-                </span>
+              <div className="flex items-start justify-between gap-3">
+                <img
+                  src={cert.logo}
+                  alt={`${cert.issuer} logo`}
+                  className="h-10 w-24 rounded-md border border-white/10 object-cover"
+                />
                 <span className="rounded-full border border-white/15 px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-muted">
                   {cert.type}
                 </span>
@@ -102,6 +135,21 @@ export default function RecognitionSection() {
               <h3 className="mt-4 text-base font-medium leading-snug text-text">{cert.name}</h3>
               <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-accent">{cert.issuer}</p>
               <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted">{cert.date}</p>
+              <p className="mt-2 break-words font-mono text-[0.62rem] uppercase tracking-[0.08em] text-blue-100/75">
+                Credential ID: {cert.credentialId}
+              </p>
+
+              {cert.verifyUrl ? (
+                <a
+                  href={cert.verifyUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-cyan-300/35 bg-cyan-400/10 px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.08em] text-cyan-100 transition hover:bg-cyan-400/20"
+                >
+                  View Credential
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
             </motion.article>
           ))}
         </motion.div>

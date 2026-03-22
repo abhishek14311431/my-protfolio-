@@ -1,0 +1,19 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1200" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C2335"/>
+      <stop offset="1" stop-color="#0F4C5C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#g3)"/>
+  <path d="M0 460C130 430 180 530 320 500C470 470 550 390 700 430C860 470 960 560 1200 520V700H0V460Z" fill="#38BDF8" fill-opacity="0.25"/>
+  <path d="M0 500C140 470 220 580 360 550C500 520 620 430 760 470C920 520 1020 610 1200 580" stroke="#7DD3FC" stroke-width="5"/>
+  <circle cx="210" cy="190" r="70" fill="#FDE047" fill-opacity="0.2" stroke="#FDE047" stroke-opacity="0.6" stroke-width="3"/>
+  <rect x="760" y="120" width="300" height="220" rx="14" fill="#082F49" fill-opacity="0.7" stroke="#67E8F9" stroke-opacity="0.6"/>
+  <text x="790" y="170" fill="#CFFAFE" font-family="Arial, sans-serif" font-size="24">AQI: 74</text>
+  <text x="790" y="210" fill="#CFFAFE" font-family="Arial, sans-serif" font-size="24">PM2.5: 22</text>
+  <text x="790" y="250" fill="#CFFAFE" font-family="Arial, sans-serif" font-size="24">pH: 7.1</text>
+  <text x="790" y="290" fill="#CFFAFE" font-family="Arial, sans-serif" font-size="24">Turbidity: 1.8</text>
+  <rect x="90" y="560" width="1020" height="86" rx="14" fill="#03131F" fill-opacity="0.62"/>
+  <text x="130" y="615" fill="#BAE6FD" font-family="Arial, sans-serif" font-size="34" font-weight="700">Air and Water Quality Monitoring Dashboard</text>
+</svg>

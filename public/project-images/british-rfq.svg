@@ -1,0 +1,19 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g4" x1="0" y1="0" x2="1200" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E1B4B"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#g4)"/>
+  <rect x="110" y="110" width="980" height="470" rx="18" fill="#0B1025" fill-opacity="0.7" stroke="#93C5FD" stroke-opacity="0.4"/>
+  <rect x="150" y="160" width="260" height="50" rx="10" fill="#1D4ED8" fill-opacity="0.45"/>
+  <rect x="430" y="160" width="260" height="50" rx="10" fill="#10B981" fill-opacity="0.35"/>
+  <rect x="710" y="160" width="330" height="50" rx="10" fill="#F59E0B" fill-opacity="0.35"/>
+  <rect x="150" y="250" width="890" height="260" rx="12" fill="#111827" stroke="#60A5FA" stroke-opacity="0.35"/>
+  <path d="M190 310H990" stroke="#334155" stroke-width="2"/>
+  <path d="M190 360H990" stroke="#334155" stroke-width="2"/>
+  <path d="M190 410H990" stroke="#334155" stroke-width="2"/>
+  <path d="M190 460H990" stroke="#334155" stroke-width="2"/>
+  <text x="160" y="630" fill="#DBEAFE" font-family="Arial, sans-serif" font-size="34" font-weight="700">British RFQ Management System</text>
+</svg>

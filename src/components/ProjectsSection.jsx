@@ -8,7 +8,7 @@ const projects = [
     title: 'AI-Driven Continuous Behavioral Authentication',
     description:
       'Behavioral biometrics system for continuous identity verification using live interaction telemetry. Real-time cursor and keyboard dynamics analyze user patterns.',
-    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=900&h=500&fit=crop&q=80',
+    image: '/project-images/behavioral-auth.jpg',
     highlights: [
       'Real-time cursor/keyboard data modeling',
       'Random Forest classifier with 92-97% accuracy',
@@ -24,7 +24,7 @@ const projects = [
     title: 'AI-Driven Construction Cost Estimation',
     description:
       'Predictive estimation platform delivering explainable cost forecasts using machine learning across multiple project tiers with XAI integration.',
-    image: 'https://images.unsplash.com/photo-1450195795906-13d63d9d345f?w=900&h=500&fit=crop&q=80',
+    image: '/project-images/construction-estimation.jpg',
     highlights: [
       'Tier-based pricing (Basic/Classic/Premium/Luxury)',
       'XAI layer for transparent cost justification',
@@ -40,7 +40,7 @@ const projects = [
     title: 'Air & Water Quality Monitoring Dashboard',
     description:
       'Real-time environmental monitoring platform with live sensor integration, anomaly detection, and alert systems for air and water quality metrics.',
-    image: 'https://images.unsplash.com/photo-1535905557558-afc4877a26fc?w=900&h=500&fit=crop&q=80',
+    image: '/project-images/air-water-monitoring.jpg',
     highlights: [
       'Integrated AQI, PM2.5, pH, and turbidity tracking',
       'Real-time alert pipeline for threshold breaches',
@@ -56,7 +56,7 @@ const projects = [
     title: 'British Action RFQ Management System',
     description:
       'Enterprise-grade Request for Quotation platform enabling seamless vendor management, automated procurement workflows, and complete transaction visibility.',
-    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&h=500&fit=crop&q=80',
+    image: '/project-images/british-rfq.jpg',
     highlights: [
       'End-to-end vendor quote lifecycle management',
       'Structured procurement workflow automation',
@@ -72,7 +72,7 @@ const projects = [
     title: 'Full-Stack Ecommerce Platform',
     description:
       'Modern ecommerce marketplace with intuitive product discovery, dynamic catalog management, and optimized checkout flows for enterprise-level scale.',
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=900&h=500&fit=crop&q=80',
+    image: '/project-images/ecommerce.jpg',
     highlights: [
       'Responsive storefront with advanced search',
       'Multi-tier product categorization and filtering',
@@ -113,27 +113,39 @@ export default function ProjectsSection() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
-        className="mt-10 grid gap-6 md:grid-cols-3 lg:grid-cols-3"
+        className="relative mt-10"
       >
-        {projects.slice(0, 3).map((project) => (
-          <motion.div key={project.title} variants={cardVariants}>
-            <ProjectCard {...project} />
-          </motion.div>
-        ))}
-      </motion.div>
+        <span
+          aria-hidden="true"
+          className="absolute bottom-0 left-4 top-0 w-px bg-gradient-to-b from-accent to-transparent md:left-1/2 md:-translate-x-1/2"
+        />
 
-      <motion.div
-        variants={gridVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-2 md:place-items-center"
-      >
-        {projects.slice(3, 5).map((project) => (
-          <motion.div key={project.title} variants={cardVariants} className="w-full">
-            <ProjectCard {...project} />
-          </motion.div>
-        ))}
+        <ul className="space-y-8 md:space-y-10">
+          {projects.map((project, index) => {
+            const isLeft = index % 2 === 0
+
+            return (
+              <motion.li
+                key={project.title}
+                variants={cardVariants}
+                initial={{ opacity: 0, x: isLeft ? -28 : 28 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.6, ease: 'easeOut', delay: index * 0.05 }}
+                className="relative md:grid md:grid-cols-2 md:gap-10"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute left-4 top-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-bg bg-accent md:left-1/2"
+                />
+
+                <div className={`pl-10 md:pl-0 ${isLeft ? 'md:pr-10' : 'md:col-start-2 md:pl-10'}`}>
+                  <ProjectCard {...project} />
+                </div>
+              </motion.li>
+            )
+          })}
+        </ul>
       </motion.div>
     </section>
   )
