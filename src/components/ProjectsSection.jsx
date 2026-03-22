@@ -7,13 +7,14 @@ const projects = [
     date: 'Jan 2026',
     title: 'AI-Driven Continuous Behavioral Authentication',
     description:
-      'Behavioral biometrics system for continuous identity verification using live interaction telemetry.',
+      'Behavioral biometrics system for continuous identity verification using live interaction telemetry. Real-time cursor and keyboard dynamics analyze user patterns.',
+    image: 'https://images.unsplash.com/photo-1555097462-c2dfc014620d?w=800&h=400&fit=crop',
     highlights: [
       'Real-time cursor/keyboard data modeling',
-      'Random Forest classifier tuned for adaptive session trust',
+      'Random Forest classifier with 92-97% accuracy',
       '2-6 second unauthorized access detection',
     ],
-    tags: ['Python', 'Scikit-learn', 'Random Forest', 'Behavioral Biometrics', 'Real-Time Systems'],
+    tags: ['Python', 'Scikit-learn', 'Random Forest', 'Behavioral Auth'],
     accuracy: '92-97%',
     githubUrl: 'https://github.com/abhishek14311431/AI-Driven-Continuous-Behavioral-Authentication-System',
   },
@@ -22,59 +23,63 @@ const projects = [
     date: 'Oct 2025',
     title: 'AI-Driven Construction Cost Estimation',
     description:
-      'Predictive estimation platform that delivers explainable construction cost forecasts across project tiers.',
+      'Predictive estimation platform delivering explainable cost forecasts using machine learning across multiple project tiers with XAI integration.',
+    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=400&fit=crop',
     highlights: [
-      'Tier-based modeling (Basic/Classic/Premium/Luxury)',
+      'Tier-based pricing (Basic/Classic/Premium/Luxury)',
       'XAI layer for transparent cost justification',
-      'Automated PDF report generation for stakeholder-ready outputs',
+      'Automated PDF report generation',
     ],
-    tags: ['Python', 'FastAPI', 'React', 'Random Forest', 'XAI'],
+    tags: ['Python', 'FastAPI', 'React', 'XAI'],
     accuracy: 'R² 0.92',
     githubUrl: 'https://github.com/abhishek14311431/AI-DRIVEN-CONSTRUCTION-COST-ESTIMATION',
   },
   {
     number: '03',
     date: 'Aug 2025',
-    title: 'Air and Water Quality Monitoring Dashboard',
+    title: 'Air & Water Quality Monitoring Dashboard',
     description:
-      'Monitoring platform for environmental metrics with live sensor status and trend visualization.',
+      'Real-time environmental monitoring platform with live sensor integration, anomaly detection, and alert systems for air and water quality metrics.',
+    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&h=400&fit=crop',
     highlights: [
-      'Integrated AQI, PM2.5, pH, and turbidity streams',
-      'Alert pipeline for threshold and anomaly breaches',
-      'Node-level diagnostics for latency and device health',
+      'Integrated AQI, PM2.5, pH, and turbidity tracking',
+      'Real-time alert pipeline for threshold breaches',
+      'Node-level diagnostics and health monitoring',
     ],
-    tags: ['IoT', 'Data Visualization', 'Monitoring', 'Analytics'],
+    tags: ['IoT', 'Data Visualization', 'Analytics', 'Real-Time'],
     accuracy: 'Live Alerts',
     githubUrl: 'https://github.com/abhishek14311431/Air-and-Water-Quality-monitoring',
   },
   {
     number: '04',
     date: 'Jun 2025',
-    title: 'British Action RFQ System',
+    title: 'Enterprise RFQ Management System',
     description:
-      'Enterprise-focused RFQ management platform for vendor quotation tracking, status handling, and workflow visibility.',
+      'Comprehensive Request for Quotation platform enabling seamless vendor management, automated quotation workflows, and procurement visibility.',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=400&fit=crop',
     highlights: [
-      'Vendor quote lifecycle handling with clear status flow',
-      'Structured procurement workflow and dashboard views',
-      'Built for business-grade request and quotation operations',
+      'End-to-end vendor quote lifecycle management',
+      'Structured procurement workflow automation',
+      'Executive-ready dashboard and reporting',
     ],
     tags: ['React', 'RFQ', 'Procurement', 'Dashboard'],
-    accuracy: 'Workflow Ready',
+    accuracy: 'Enterprise Ready',
     githubUrl: 'https://github.com/abhishek14311431/BRISTISH-ACTION-RFQ-SYSTEM',
   },
   {
     number: '05',
     date: 'May 2025',
-    title: 'Ecommerce Platform',
+    title: 'Full-Stack Ecommerce Platform',
     description:
-      'End-to-end ecommerce project focused on product discovery, catalog handling, and user purchase flows.',
+      'Modern ecommerce marketplace with intuitive product discovery, dynamic catalog management, and optimized checkout flows for enterprise-level scale.',
+    image: 'https://images.unsplash.com/photo-1555636222-cff2045dd1f7?w=800&h=400&fit=crop',
     highlights: [
-      'Modern storefront and browsing experience',
-      'Category and product-level organization for scale',
-      'Core shopping flow implementation for practical usability',
+      'Responsive storefront with advanced search',
+      'Multi-tier product categorization and filtering',
+      'Streamlined shopping and payment workflows',
     ],
-    tags: ['Ecommerce', 'React', 'Frontend', 'Product UI'],
-    accuracy: 'Production Style',
+    tags: ['React', 'Ecommerce', 'Full-Stack', 'UI/UX'],
+    accuracy: 'Production Ready',
     githubUrl: 'https://github.com/abhishek14311431/ecommerce-platfrom-',
   },
 ]
@@ -108,10 +113,24 @@ export default function ProjectsSection() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
-        className="mt-10 grid gap-6 md:grid-cols-2"
+        className="mt-10 grid gap-6 md:grid-cols-3 lg:grid-cols-3"
       >
-        {projects.map((project) => (
+        {projects.slice(0, 3).map((project) => (
           <motion.div key={project.title} variants={cardVariants}>
+            <ProjectCard {...project} />
+          </motion.div>
+        ))}
+      </motion.div>
+
+      <motion.div
+        variants={gridVariants}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-2 md:place-items-center"
+      >
+        {projects.slice(3, 5).map((project) => (
+          <motion.div key={project.title} variants={cardVariants} className="w-full">
             <ProjectCard {...project} />
           </motion.div>
         ))}
