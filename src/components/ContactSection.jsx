@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/abhishek14311431' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/abhishek-s-yadav1825/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/abhishek-s-yadav1825' },
   { label: 'Phone', href: 'tel:+918867142526', displayText: '+91-8867142526' },
 ]
 
@@ -99,6 +99,23 @@ export default function ContactSection() {
               {link.displayText || link.label}
             </a>
           ))}
+          <a
+            data-cursor-grow
+            href="/resume.png"
+            target="_blank"
+            rel="noreferrer"
+            className="social-pill rounded-full border border-accent/60 bg-accent/5 px-5 py-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent font-medium shadow-[0_0_15px_rgba(184,255,60,0.15)] transition-all hover:bg-accent hover:text-slate-950 hover:shadow-[0_0_20px_rgba(184,255,60,0.3)]"
+          >
+            View Resume
+          </a>
+          <a
+            data-cursor-grow
+            href="/resume.png"
+            download="Abhishek_S_Resume.png"
+            className="social-pill rounded-full border border-accent/60 bg-accent/5 px-5 py-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent font-medium shadow-[0_0_15px_rgba(184,255,60,0.15)] transition-all hover:bg-accent hover:text-slate-950 hover:shadow-[0_0_20px_rgba(184,255,60,0.3)]"
+          >
+            Download Resume
+          </a>
         </motion.div>
       </div>
     </section>

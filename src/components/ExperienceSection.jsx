@@ -7,10 +7,10 @@ const experiences = [
     date: 'Jun 2025 - Sep 2025',
     badge: 'Best Performer Award',
     points: [
-      'Developed hybrid AI cost estimation system (rule-based + Random Forest)',
-      'Managed daily site, tracked costs across interior/exterior/structural works',
-      'Interpreted structural drawings, ensured plan execution, evaluated material usage',
-      'Coordinated with contractors and clients for milestone compliance',
+      'Engineered a sophisticated hybrid AI-driven cost estimation system by integrating rule-based logic with Random Forest regression models to improve budget forecasting accuracy for residential projects.',
+      'Spearheaded the daily on-site operational management and detailed cost tracking across diverse architectural phases including interior finishing, exterior landscaping, and core structural development.',
+      'Precision-interpreted complex structural and architectural blueprints to ensure 100% adherence to technical specifications during the field execution of residential and commercial renovation projects.',
+      'Served as a strategic technical liaison between contractors and clients, managing procurement schedules and ensuring timely delivery of high-profile project milestones within strict financial constraints.',
     ],
   },
 ]
@@ -65,6 +65,17 @@ export default function ExperienceSection() {
                     </li>
                   ))}
                 </ul>
+
+                <motion.a
+                  href="/certificates/mantha-architects.jpg"
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="mt-6 inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/5 px-4 py-2 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-accent transition-all hover:bg-accent hover:text-slate-950"
+                >
+                  View Internship Certificate ↗
+                </motion.a>
               </div>
             </motion.li>
           ))}

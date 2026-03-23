@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 
 const navItems = [
-  { id: 'about', label: 'About' },
+  { id: 'about', label: 'About Me' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'internship', label: 'Internship' },
   { id: 'certifications', label: 'Certifications' },
+  { id: 'achievements', label: 'Achievements' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -69,9 +70,9 @@ export default function Navbar() {
         <a
           href="#about"
           onClick={(event) => handleNavClick(event, 'about')}
-          className="font-mono text-sm uppercase tracking-[0.12em] text-accent"
+          className="font-serif text-base uppercase tracking-[0.12em] text-accent"
         >
-          AS_
+          Abhishek, S
         </a>
 
         <div className="flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-muted">
