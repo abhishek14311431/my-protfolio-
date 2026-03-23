@@ -2,8 +2,6 @@
 
 Welcome to my personal portfolio repository! This project showcases my journey as a Computer Science & Engineering student, high-impact AI/ML research, and full-stack development expertise.
 
-![Portfolio Preview](public/profile.jpg)
-
 ## 🚀 Professional Highlights
 - **Specialization**: Artificial Intelligence & Machine Learning
 - **Institution**: Lovely Professional University (CGPA: 7.0)
