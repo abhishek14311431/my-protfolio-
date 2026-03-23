@@ -4,7 +4,7 @@ const educationData = [
   {
     degree: 'B.Tech in AI and ML',
     institution: 'Lovely Professional University',
-    grade: 'CGPA: 6.97',
+    grade: 'CGPA: 7.0',
     year: 'Since 2023',
   },
   {
